@@ -2,6 +2,7 @@
 using OpenAI;
 using OpenAI.Chat;
 using System.ClientModel;
+using System.Text;
 using System.Text.Json;
 
 var config = new ConfigurationBuilder()
@@ -48,18 +49,18 @@ while (true)
 
     messages.Add(new UserChatMessage(input));
 
-    var completion = await client.CompleteChatAsync(messages);
-    var reply = completion.Value.Content[0].Text;
+    var reply = new StringBuilder();
+    Console.Write("AI: ");
 
-    messages.Add(new AssistantChatMessage(reply));
-    Console.WriteLine($"AI: {reply}\n");
+    await foreach (StreamingChatCompletionUpdate update in client.CompleteChatStreamingAsync(messages))
+    {
+        foreach (ChatMessageContentPart part in update.ContentUpdate)
+        {
+            Console.Write(part.Text);
+            reply.Append(part.Text);
+        }
+    }
+
+    Console.WriteLine("\n");
+    messages.Add(new AssistantChatMessage(reply.ToString()));
 }
-
-//record ChatMessage(string Role, string Content);
-//record ChatRequest(string Model, List<ChatMessage> Messages, int MaxTokens, double Temperature, bool Stream = false);
-//record ChatResponse(List<Choice> Choices);
-//record Choice(ChatMessage Message);
-
-//record ChatStreamChunk(List<StreamChoice> Choices);
-//record StreamChoice(Delta Delta);
-//record Delta(string? Content);
