@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 
 var config = new ConfigurationBuilder()
@@ -16,7 +17,10 @@ if (string.IsNullOrWhiteSpace(apiKey))
 
 const string model = "nvidia/nemotron-3-ultra-550b-a55b";
 
-var jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
+var jsonOptions = new JsonSerializerOptions
+{
+    PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
+};
 
 using var http = new HttpClient { BaseAddress = new Uri("https://integrate.api.nvidia.com/v1/") };
 http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
@@ -36,19 +40,59 @@ while (true)
 
     history.Add(new ChatMessage("user", input));
 
-    var request = new ChatRequest(model, history, MaxTokens: 1024, Temperature: 0.7);
+    var request = new HttpRequestMessage(HttpMethod.Post, "chat/completions")
+    {
+        Content = JsonContent.Create(
+            new ChatRequest(model, history, 1024, 0.7, true),
+            options: jsonOptions
+        )
+    };
 
-    using var response = await http.PostAsJsonAsync("chat/completions", request, jsonOptions);
+    using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
     response.EnsureSuccessStatusCode();
 
-    var result = await response.Content.ReadFromJsonAsync<ChatResponse>(jsonOptions);
-    var reply = result!.Choices[0].Message.Content;
+    using var stream = await response.Content.ReadAsStreamAsync();
+    using var reader = new StreamReader(stream);
 
-    history.Add(new ChatMessage("assistant", reply));
-    Console.WriteLine($"AI: {reply}\n");
+    var replyBuilder = new StringBuilder();
+    Console.Write($"AI: ");
+
+    while (await reader.ReadLineAsync() is { } line)
+    {
+        if (!line.StartsWith("data: "))
+        {
+            continue;
+        }
+
+        var data = line["data: ".Length..];
+
+        if (data == "[DONE]")
+        {
+            break;
+        }
+
+        var chunk = JsonSerializer.Deserialize<ChatStreamChunk>(data, jsonOptions);
+        var token = chunk?.Choices.FirstOrDefault()?.Delta.Content;
+        if (string.IsNullOrEmpty(token))
+        {
+            continue;
+        }
+
+        Console.Write(token);
+        replyBuilder.Append(token);
+    }
+    Console.WriteLine("\n");
+    history.Add(new ChatMessage("assistant", replyBuilder.ToString()));
 }
 
 record ChatMessage(string Role, string Content);
-record ChatRequest(string Model, List<ChatMessage> Messages, int MaxTokens, double Temperature);
+record ChatRequest(string Model, List<ChatMessage> Messages, int MaxTokens, double Temperature, bool Stream = false);
 record ChatResponse(List<Choice> Choices);
 record Choice(ChatMessage Message);
+
+record ChatStreamChunk(List<StreamChoice> Choices);
+record StreamChoice(Delta Delta);
+record Delta(string? Content);
+
+// TODO - Make sure this works.
+// TODO - Migrate to use FCC. Because these free models are slow.
