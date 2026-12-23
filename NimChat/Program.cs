@@ -49,7 +49,14 @@ while (true)
     };
 
     using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
-    response.EnsureSuccessStatusCode();
+    if (!response.IsSuccessStatusCode)
+    {
+        var errorBody = await response.Content.ReadAsStringAsync();
+        Console.Error.WriteLine($"FCC request failed with {(int)response.StatusCode} ({response.StatusCode}):");
+        Console.Error.WriteLine(errorBody);
+        history.RemoveAt(history.Count - 1);
+        continue;
+    }
 
     using var stream = await response.Content.ReadAsStreamAsync();
     using var reader = new StreamReader(stream);
