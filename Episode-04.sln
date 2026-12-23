@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FirstApp", "FirstApp\FirstApp.csproj", "{112AE9F0-2FF5-43D5-9EC5-B623B91A0503}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NimChat", "NimChat\NimChat.csproj", "{97E7EAAE-0C39-4857-AEA3-67977FA01A76}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,8 +29,23 @@ Global
 		{112AE9F0-2FF5-43D5-9EC5-B623B91A0503}.Release|x64.Build.0 = Release|Any CPU
 		{112AE9F0-2FF5-43D5-9EC5-B623B91A0503}.Release|x86.ActiveCfg = Release|Any CPU
 		{112AE9F0-2FF5-43D5-9EC5-B623B91A0503}.Release|x86.Build.0 = Release|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Debug|x64.Build.0 = Debug|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Debug|x86.Build.0 = Debug|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Release|x64.ActiveCfg = Release|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Release|x64.Build.0 = Release|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Release|x86.ActiveCfg = Release|Any CPU
+		{97E7EAAE-0C39-4857-AEA3-67977FA01A76}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B691BE35-BEDB-42DF-9819-4BB2DAB01338}
 	EndGlobalSection
 EndGlobal
