@@ -8,21 +8,22 @@ var config = new ConfigurationBuilder()
         .AddUserSecrets<Program>()
         .Build();
 
-var apiKey = config["apiKey"];
+var apiKey = config["fccKey"];
 if (string.IsNullOrWhiteSpace(apiKey))
 {
     Console.WriteLine("Please set your NVIDIA_API_KEY in user secrets with the key 'apiKey'.");
     return;
 }
 
-const string model = "nvidia/nemotron-3-ultra-550b-a55b";
+const string model = "nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b";
 
 var jsonOptions = new JsonSerializerOptions
 {
     PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
 };
 
-using var http = new HttpClient { BaseAddress = new Uri("https://integrate.api.nvidia.com/v1/") };
+//using var http = new HttpClient { BaseAddress = new Uri("https://integrate.api.nvidia.com/v1/") };
+using var http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:8082/v1/") };
 http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
 
 var history = new List<ChatMessage> { new("system", "You are a helpful assistant.") };
@@ -100,6 +101,3 @@ record Choice(ChatMessage Message);
 record ChatStreamChunk(List<StreamChoice> Choices);
 record StreamChoice(Delta Delta);
 record Delta(string? Content);
-
-// TODO - Make sure this works.
-// TODO - Migrate to use FCC. Because these free models are slow.
