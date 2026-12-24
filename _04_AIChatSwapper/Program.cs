@@ -1,18 +1,14 @@
 ﻿using Microsoft.Extensions.AI;
-using Microsoft.Extensions.Configuration;
 using OpenAI;
 using System.ClientModel;
 using System.Text;
 using System.Text.Json;
 
-var config = new ConfigurationBuilder()
-        .AddUserSecrets<Program>()
-        .Build();
+var apiKey = Environment.GetEnvironmentVariable("FCC_API_KEY");
 
-var apiKey = config["fccKey"];
 if (string.IsNullOrWhiteSpace(apiKey))
 {
-    Console.WriteLine("Please set your Api Key in user secrets with the key 'fccKey'.");
+    Console.WriteLine("Please set your Api Key in env vars with the key 'FCC_API_KEY'.");
     return;
 }
 

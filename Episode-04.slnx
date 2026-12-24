@@ -8,4 +8,5 @@
   <Project Path="_02_NimChat/_02_NimChat.csproj" />
   <Project Path="_03_OpenAISdkChat/_03_OpenAISdkChat.csproj" />
   <Project Path="_04_AIChatSwapper/_04_AIChatSwapper.csproj" />
+  <Project Path="_05_AgentFrameworkChat/_05_AgentFrameworkChat.csproj" />
 </Solution>
