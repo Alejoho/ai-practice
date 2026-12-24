@@ -22,7 +22,7 @@ var jsonOptions = new JsonSerializerOptions
 {
     PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
 };
-
+//new OpenAIClient("").GetChatClient("").AsIChatClient()
 IChatClient client = new OpenAI.Chat.ChatClient(
     model,
     credential: new ApiKeyCredential(apiKey),

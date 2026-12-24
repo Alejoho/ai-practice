@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="_01_FirstApp/_01_FirstApp.csproj" />
+  <Project Path="_02_NimChat/_02_NimChat.csproj" />
+  <Project Path="_03_OpenAISdkChat/_03_OpenAISdkChat.csproj" />
+  <Project Path="_04_AIChatSwapper/_04_AIChatSwapper.csproj" />
+</Solution>
