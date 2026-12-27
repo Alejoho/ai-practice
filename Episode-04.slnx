@@ -10,4 +10,5 @@
   <Project Path="_03_OpenAISdkChat/_03_OpenAISdkChat.csproj" />
   <Project Path="_04_AIChatSwapper/_04_AIChatSwapper.csproj" />
   <Project Path="_05_AgentFrameworkChat/_05_AgentFrameworkChat.csproj" />
+  <Project Path="_07_OllamaCloud/_07_OllamaLocal.csproj" Id="470afbff-b883-4496-9bdc-280bb34521b3" />
 </Solution>
